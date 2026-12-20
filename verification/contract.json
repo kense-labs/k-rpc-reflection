@@ -1,0 +1,8 @@
+{
+  "scope": "RPC 服务接口反射查询：解析 service.Method:vis 描述符、按服务前缀过滤并隐藏内部私有方法。",
+  "domain": "合法服务名、公有/私有方法过滤、格式错误描述符及空结果场景组合。",
+  "mutant": [
+    "public_only && !is_pub",
+    "public_only && is_pub"
+  ]
+}
