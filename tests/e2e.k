@@ -22,5 +22,15 @@ fn main() {
     // 03: isolated replay
     let r3 = rpc_reflection::list_methods(reg, "kense.User", true, out);
     assert(r3.ok && out[..] == "Get");
+    // diagnostic coverage
+    assert(rpc_reflection::reflection_diagnostic(0) == "ok");
+    assert(rpc_reflection::reflection_diagnostic(1) == "invalid_service_filter");
+    assert(rpc_reflection::reflection_diagnostic(2) == "malformed_method_descriptor");
+    assert(rpc_reflection::reflection_diagnostic(3) == "service_not_found");
+    assert(rpc_reflection::reflection_diagnostic(99) == "unknown_reflection_error");
+    assert(rpc_reflection::reflection_diagnostic(-1) == "unknown_reflection_error");
+    // edge coverage
+    let e4 = rpc_reflection::list_methods("kense.Auth/Login:X", "kense.Auth", true, keep);
+    assert(!e4.ok && e4.rc == 2);
     print("E2E OK");
 }
