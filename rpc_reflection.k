@@ -1,6 +1,6 @@
 namespace rpc_reflection;
 import std;
-import .internal.core;
+import .internal.rpc_reflection_core;
 
 struct ReflectionResult {
     ok:           bool = false,
@@ -23,7 +23,7 @@ fn list_methods(
     public_only:  bool,
     out:          u8[>..]&,
 ) -> ReflectionResult {
-    if !core::valid_ident(service_name) {
+    if !rpc_reflection_core::valid_ident(service_name) {
         return ReflectionResult { ok: false, rc: 1, .. };
     }
     var buf:   u8[>..] = [];
@@ -37,7 +37,7 @@ fn list_methods(
                 var sl: i64 = -1;
                 var cl: i64 = -1;
                 var is_pub = false;
-                if !core::parse_desc(line, sl, cl, is_pub) {
+                if !rpc_reflection_core::parse_desc(line, sl, cl, is_pub) {
                     return ReflectionResult { ok: false, rc: 2, .. };
                 }
                 if line[..sl] == service_name {

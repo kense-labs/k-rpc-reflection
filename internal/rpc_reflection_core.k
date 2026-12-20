@@ -1,4 +1,4 @@
-namespace core;
+namespace rpc_reflection_core;
 import std;
 
 fn valid_ident(s: const u8[:]) -> bool {
