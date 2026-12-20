@@ -1,6 +1,6 @@
 # k-rpc-reflection
 
-K0480 · 服务接口反射 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0480 · 服务接口反射 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 RPC 服务接口反射查询：解析 service.Method:vis 描述符、按服务前缀过滤并隐藏内部私有方法。
 
@@ -11,7 +11,7 @@ RPC 服务接口反射查询：解析 service.Method:vis 描述符、按服务�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import rpc_reflection;`：
 
 ```sh
-k add kense-labs/k-rpc-reflection --version "^0.1.0"
+k add kense-labs/k-rpc-reflection --version "^0.1.1"
 k lock
 k audit
 ```
