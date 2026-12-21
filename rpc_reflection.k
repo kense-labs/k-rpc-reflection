@@ -9,7 +9,7 @@ struct ReflectionResult {
     hidden_count: i64  = 0,
 }
 
-fn reflection_diagnostic(rc: i64) -> const u8[:] {
+inline fn reflection_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_service_filter"; }
     if rc == 2 { return "malformed_method_descriptor"; }
@@ -17,7 +17,7 @@ fn reflection_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_reflection_error";
 }
 
-fn list_methods(
+inline fn list_methods(
     registry:     const u8[:],
     service_name: const u8[:],
     public_only:  bool,
@@ -40,12 +40,12 @@ fn list_methods(
                 if !rpc_reflection_core::parse_desc(line, sl, cl, is_pub) {
                     return ReflectionResult { ok: false, rc: 2, .. };
                 }
-                if line[..sl] == service_name {
+                if rpc_reflection_core::_k_sub(line[..], 0, sl) == service_name {
                     if public_only && !is_pub {
                         hcnt += 1;
                     } else {
                         if mcnt > 0 { buf.push(44); }
-                        buf.append(line[sl + 1..cl]);
+                        buf.append(rpc_reflection_core::_k_sub(line[..], sl + 1, cl));
                         mcnt += 1;
                     }
                 }
